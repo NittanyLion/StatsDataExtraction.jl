@@ -1,6 +1,5 @@
 using PrecompileTools
 using Tables
-import StatFiles
 
 @setup_workload begin
     # Define paths to the test files

@@ -94,11 +94,14 @@ df = readdf("large_data.parquet", [:id, :value])
 
 1.  **Exact Column Names**: Column symbols in `D` must match the file's column names *exactly* (case-sensitive).
 2.  **File Extensions**: The package infers format from extensions (`.csv`, `.arrow`, `.parquet`, `.dta`).
-3.  **Dependencies**:
+3.  **Dependencies via Extension Modules**:
     - `.csv` works out of the box (via `CSV.jl`).
-    - `.dta` works out of the box (via `StatFiles.jl`).
-    - `.arrow` requires `using Arrow` in the user's code.
-    - `.parquet` requires `using Parquet2` in the user's code.
+    - `.dta` is loaded automatically when `StatFiles.jl` is available (weakdep extension).
+    - `.arrow` is loaded automatically when `Arrow.jl` is available (weakdep extension).
+    - `.parquet` is loaded automatically when `Parquet2.jl` is available (weakdep extension).
+    - To enable DTA support: `using StatFiles` or `import StatFiles` before using StatsDataExtraction.
+    - To enable Arrow support: `using Arrow` or `import Arrow` before using StatsDataExtraction.
+    - To enable Parquet support: `using Parquet2` or `import Parquet2` before using StatsDataExtraction.
 4.  **Error Handling**: The library uses `StyledStrings` for error messages. If writing code that catches errors, be aware that `readdf` will throw assertions if columns are missing.
 
 ## When to use `StatsDataExtraction`

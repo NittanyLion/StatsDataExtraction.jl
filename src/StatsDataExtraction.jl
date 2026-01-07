@@ -4,7 +4,7 @@ using Pkg
 
 Pkg.develop( path = expanduser( "~/.julia/dev/VerifyMacros.jl/" ) )
 
-using DataFrames, CSV, StyledStrings, DataStructures, DocStringExtensions, Tables, PrecompileTools, StatFiles, VerifyMacros
+using DataFrames, CSV, StyledStrings, DataStructures, DocStringExtensions, Tables, PrecompileTools, VerifyMacros
 
 # Include extension functions needed by file.jl
 include( "extension.jl" )

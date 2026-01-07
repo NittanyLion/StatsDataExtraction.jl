@@ -9,8 +9,7 @@ argument is provided then it should be one of `Val(:csv)`, `Val(:parquet)`,
 `Val(:arrow)`, or `Val{:dta}`.
 """
 columnheaders( fn, ::Val{:csv} ) = propertynames( CSV.File( fn; limit=1 ) )
-columnheaders( fn, ::Val{S} ) where S = error("File type $S not supported or extension not loaded. (For parquet `using Parquet2`; for arrow `using Arrow`)")
-columnheaders( fn, ::Val{:dta} ) = Tables.columnnames( StatFiles.load( fn ) )
+columnheaders( fn, ::Val{S} ) where S = error("File type $S not supported or extension not loaded. (For parquet `using Parquet2`; for arrow `using Arrow`; for dta `using StatFiles`)")
 columnheaders( fn ) = columnheaders( fn, extensionval( fn ) )
 
 """
@@ -23,10 +22,7 @@ argument is provided then it should be one of `Val(:csv)`, `Val(:parquet)`,
 `Val(:arrow)`, or `Val{:dta}`.   
 """
 readdatafile( fn, cols, ::Val{:csv} ) = CSV.read( fn, DataFrame; select = cols, stringtype = String )
-
-
-readdatafile( fn, cols, ::Val{S} ) where S = error("File type $S not supported or extension not loaded. (For parquet `using Parquet2`; for arrow `using Arrow`)")
-readdatafile( fn, cols, ::Val{:dta} ) = DataFrame( StatFiles.load( fn ) )[:, cols]
+readdatafile( fn, cols, ::Val{S} ) where S = error("File type $S not supported or extension not loaded. (For parquet `using Parquet2`; for arrow `using Arrow`; for dta `using StatFiles`)")
 readdatafile( fn, cols ) = readdatafile( fn, cols, extensionval( fn ) )
 
 """
