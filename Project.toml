@@ -1,9 +1,30 @@
 name = "StatsDataExtraction"
 uuid = "0f6215ab-cee8-4b97-a7c0-4a6c673e8da3"
-authors = ["Joris Pinkse <pinkse@gmail.com> and contributors"]
 version = "1.0.0-DEV"
+authors = ["Joris Pinkse <pinkse@gmail.com> and contributors"]
+
+[deps]
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+DataStructures = "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8"
+DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
+Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
+StatFiles = "1463e38c-9381-5320-bcd4-4134955f093a"
+StyledStrings = "f489334b-da3d-4c2e-b8f0-e476e12c162b"
+Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
+VerifyMacros = "af467e45-a3cd-48cc-969b-d17b4696c409"
 
 [compat]
+CSV = "0.10.15"
+DataFrames = "1.8.1"
+DataStructures = "0.19.3"
+DocStringExtensions = "0.9.5"
+Pkg = "1.12.1"
+PrecompileTools = "1.3.3"
+StatFiles = "0.8.0"
+StyledStrings = "1.11.0"
+Tables = "1.12.1"
 julia = "1.12"
 
 [extras]
